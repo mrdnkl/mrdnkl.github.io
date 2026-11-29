@@ -36,6 +36,19 @@
 </head>
 
 <body id="app" class="bg-gray-300 dark:bg-gray-900 text-gray-100 h-screen flex flex-col font-['Space_Grotesk'] overflow-hidden">
+  <!-- Loading Screen -->
+    <div class="loader-screen" id="loader">
+        <div class="loader-content">
+            
+            <div class="loader-spinner-wrapper">
+                <div class="loader-spinner"></div>
+            </div>
+            <div class="loader-progress-wrapper">
+                <div class="loader-progress-bar"></div>
+            </div>
+            <div class="loader-percentage" id="loaderPercent">0%</div>
+        </div>
+    </div>
 
   <!-- Background elements -->
   <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
@@ -213,16 +226,12 @@
     <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
       <div class="container mx-auto px-6 py-20">
         <div class="flex flex-col items-center text-center">
-
-          <span id="githubUpdateTime" class="flex uppercase text-xs md:text-xs text-gray-600 dark:text-cyan-400 max-w-sm mb-8 tabular-nums p-2 items-center justify-center">
-            loading...
-          </span>
-
+          
           <div class="relative mb-4">
             <div class="absolute inset-0 bg-cyan-500/20 rounded-full blur-3xl"></div>
-            <div class="text-6xl md:text-7xl lg:text-8xl font-bold bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent pb-2 relative">
-              Future of World
-            </div>
+            <span id="githubUpdateTime" class="text-6xl md:text-7xl lg:text-8xl font-bold bg-gradient-to-r from-indigo-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent pb-2 relative uppercase">
+              Loading Future of World... 
+            </span>
           </div>
           <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400 max-w-3xl mb-8">
             Cutting-edge UI components designed for the next generation web interfaces
