@@ -1,1 +1,0 @@
-about blog content
