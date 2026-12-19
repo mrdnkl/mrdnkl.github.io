@@ -4,6 +4,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   // Dark Mode Toggle Button
   const toggleBtn = document.querySelector("#button-switch");
+
   if (toggleBtn) {
     toggleBtn.addEventListener("click", () => {
       document.documentElement.classList.toggle("dark");
@@ -11,38 +12,56 @@ document.addEventListener("DOMContentLoaded", function () {
       localStorage.setItem("theme", isDark ? "dark" : "light");
     });
   }
-// Time Now
-const clockEl = document.getElementById("githubUpdateTime");
-const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-function updateCurrentTime() {
-  if (!clockEl) return;
-  const now = new Date();
-  const dayName = days[now.getDay()];
-  const day = String(now.getDate()).padStart(2, "0");
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const year = now.getFullYear();
-  const hours = String(now.getHours()).padStart(2, "0");
-  const minutes = String(now.getMinutes()).padStart(2, "0");
-  const seconds = String(now.getSeconds()).padStart(2, "0");
-  clockEl.textContent = `${dayName}, ${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
-}
-updateCurrentTime();
-setInterval(updateCurrentTime, 1000);
+  
+  // Time Now
+  const clockEl = document.getElementById("githubUpdateTime");
+  const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ];
+
+  function updateCurrentTime() {
+    if (!clockEl) return;
+
+    const now = new Date();
+    const dayName = days[now.getDay()];
+    const day = String(now.getDate()).padStart(2, "0");
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
+
+    clockEl.textContent = `${dayName}, ${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+  }
+
+  updateCurrentTime();
+  setInterval(updateCurrentTime, 1000);
+
   // Burger Menus
   const burger = document.querySelectorAll("#navbar-burger");
   const menu = document.querySelectorAll("#navbar-menu");
   const close = document.querySelectorAll("#navbar-close");
   const backdrop = document.querySelectorAll("#navbar-backdrop");
+
   const toggleMenu = () => {
     menu.forEach((el) => el.classList.toggle("hidden"));
   };
+
   burger.forEach((el) => el.addEventListener("click", toggleMenu));
   close.forEach((el) => el.addEventListener("click", toggleMenu));
   backdrop.forEach((el) => el.addEventListener("click", toggleMenu));
+
   // Service Submenu Toggle
   const serviceBtn = document.querySelector("#service-dropdown-btn");
   const serviceSubmenu = document.querySelector("#service-submenu");
   const serviceChevron = document.querySelector("#service-chevron");
+
   if (serviceBtn && serviceSubmenu) {
     serviceBtn.addEventListener("click", () => {
       const isHidden = serviceSubmenu.classList.toggle("hidden");
@@ -55,13 +74,14 @@ setInterval(updateCurrentTime, 1000);
 });
 })();
 
+
 (function(){
-  window.addEventListener("load", () => {
+window.addEventListener("load", () => {
   setTimeout(() => {
     initLoaderAnimation();
   }, 100);
 });
-// Page loader
+
 function initLoaderAnimation() {
   const loader = document.getElementById("loader");
   const loaderPercent = document.getElementById("loaderPercent");
@@ -94,9 +114,11 @@ function initLoaderAnimation() {
     }
   }, 100);
 }
+
 function generateParticles() {
   const particlesContainer = document.getElementById("particles");
   if (!particlesContainer) return;
+
   const codeSymbols = [
     "1","M",
     "2","U",
@@ -118,6 +140,7 @@ function generateParticles() {
     "×","@"
   ];
   const particleCount = 20;
+
   for (let i = 0; i < particleCount; i++) {
     const particle = document.createElement("div");
     particle.className = "particle";
@@ -129,8 +152,8 @@ function generateParticles() {
     particlesContainer.appendChild(particle);
   }
 }
+
 document.addEventListener("DOMContentLoaded", () => {
   generateParticles();
 });
 })();
-
