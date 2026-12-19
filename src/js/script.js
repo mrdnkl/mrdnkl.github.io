@@ -1,3 +1,6 @@
+"use strict";
+
+(function(){
 document.addEventListener("DOMContentLoaded", function () {
   // Dark Mode Toggle Button
   const toggleBtn = document.querySelector("#button-switch");
@@ -60,7 +63,9 @@ setInterval(updateCurrentTime, 1000);
     });
   }
 });
+})();
 
+(function(){
 // Page loader
 function initLoaderAnimation() {
   const loader = document.getElementById("loader");
@@ -100,4 +105,88 @@ window.addEventListener("load", () => {
     initLoaderAnimation();
   }, 100);
 });
+})();
+
+(function(){
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    initLoaderAnimation();
+  }, 100);
+});
+
+function initLoaderAnimation() {
+  const loader = document.getElementById("loader");
+  const loaderPercent = document.getElementById("loaderPercent");
+  if (!loader || !loaderPercent) return;
+
+  let progress = 0;
+  const progressInterval = setInterval(() => {
+    progress += Math.random() * 10;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(progressInterval);
+      setTimeout(() => {
+        if (typeof anime !== "undefined") {
+          anime({
+            targets: loader,
+            opacity: [1, 0],
+            duration: 600,
+            easing: "easeInOutQuad",
+            complete: () => {
+              loader.classList.add("hidden");
+            }
+          });
+        } else {
+          loader.classList.add("hidden");
+        }
+      }, 300);
+    }
+    if (loaderPercent) {
+      loaderPercent.textContent = Math.floor(progress) + "%";
+    }
+  }, 100);
+}
+
+function generateParticles() {
+  const particlesContainer = document.getElementById("particles");
+  if (!particlesContainer) return;
+
+  const codeSymbols = [
+    "1","M",
+    "2","U",
+    "3","R",
+    "4","I",
+    "5","D",
+    "6","N",
+    "7","A",
+    "8","K",
+    "9","A",
+    "0","L", 
+    "¥","€",
+    "$","£",
+    "+","-",
+    "?","!",
+    ":","&",
+    "*","%",
+    "=","#",
+    "×","@"
+  ];
+  const particleCount = 20;
+
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+    particle.textContent =
+      codeSymbols[Math.floor(Math.random() * codeSymbols.length)];
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 15 + "s";
+    particle.style.animationDuration = 10 + Math.random() * 10 + "s";
+    particlesContainer.appendChild(particle);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  generateParticles();
+});
+})();
 
