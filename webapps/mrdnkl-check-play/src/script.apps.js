@@ -1,4 +1,5 @@
 "use strict";
+(function(){
 // State
 let channels = [];
 let isChecking = false;
@@ -708,3 +709,4 @@ async function resetChecker() {
   document.querySelector(".progress-container").style.display = "none";
   document.querySelector(".table-container").style.display = "none";
 }
+})();
