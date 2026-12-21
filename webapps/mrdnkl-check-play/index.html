@@ -222,21 +222,20 @@
   </p>
 </div>
 
-  <!-- Controls Card -->
+  <!-- Controls Card (Frosted Glass) -->
   <div class="bg-transparent dark:bg-transparent mb-5">
     
     <!-- Inputs & Filters Grid -->
-    <div class="controls-panel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-center mb-4">
-      
-      <div class="lg:col-span-3 flex items-stretch sm:items-center">
-     <label class="relative overflow-hidden px-4 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 hover:opacity-90 rounded-l-lg cursor-pointer transition-opacity shrink-0">
+     <div class="flex items-stretch sm:items-center">
+    <label class="relative overflow-hidden px-5 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-indigo-500 via-blue-500 to-cyan-500 hover:opacity-90 rounded-l-lg cursor-pointer transition-opacity shrink-0">
+    
       <i class="fa fa-plus"></i>
       <span>File</span>
       <input type="file" id="file-input" multiple accept=".m3u,.m3u8,.txt,.gz"
           onchange="loadFromFile(event)" class="absolute inset-0 opacity-0 cursor-pointer" />
       </label>
       
-      <!-- M3U URL Input + Load Button (4 cols) -->
+      <!-- M3U URL Input + Load Button -->
       <div class="flex items-center flex-1 w-full">
         <input
           type="text"
@@ -245,8 +244,7 @@
           placeholder="https://example.com"
           class="w-full px-3.5 py-2.5 text-xs bg-white dark:bg-gray-800/90 border border-gray-300 dark:border-white/10 text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none focus:border-indigo-500 transition-colors"
         />
-        <button
-          onclick="loadFromUrl()"
+        <button onclick="loadFromUrl()"
           class="px-4 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 hover:opacity-90 rounded-r-lg border border-transparent transition-opacity shrink-0 cursor-pointer"
         >
           Load
@@ -254,19 +252,17 @@
       </div>
      </div>
 
-      <!-- Group Filter Select (2 cols) -->
-      <div class="lg:col-span-2 w-full">
+      <div class="flex items-stretch sm:items-center gap-2 pt-3">
+      <div class="flex flex-wrap items-center justify-center w-40 sm:w-48">
         <select
           id="group-select"
           onchange="applyGroupFilter(this.value)"
           class="w-full px-3 py-2.5 text-xs bg-white dark:bg-gray-800/90 border border-gray-300 dark:border-white/10 rounded-lg text-gray-900 dark:text-gray-100 focus:outline-none focus:border-indigo-500 transition-colors"
         >
           <option value="">All groups</option>
-        </select>
-      </div>
+        </select></div>
 
-      <!-- Channel Name Search + Clear (3 cols) -->
-      <div class="lg:col-span-3 flex items-center w-full">
+      <div class="flex items-center justify-center w-full">
         <input
           id="name-filter-input"
           type="text"
@@ -286,9 +282,7 @@
           Clear
         </button>
       </div>
-
     </div>
-
     <!-- Bottom Action Buttons (Export & Reset) -->
     <div class="flex flex-wrap items-center justify-end gap-2 pt-3">
       <button
@@ -306,9 +300,7 @@
         Reset
       </button>
     </div>
-
   </div>
-
   <!-- Progress Bar (Hidden until playlist loads) -->
   <div class="progress-container hidden w-full h-2 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden mb-5 border border-gray-300/50 dark:border-white/10">
     <div id="progress-bar" class="h-full w-0 bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 transition-all duration-200"></div>
