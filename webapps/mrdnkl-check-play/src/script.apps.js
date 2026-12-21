@@ -709,4 +709,16 @@ async function resetChecker() {
   document.querySelector(".progress-container").style.display = "none";
   document.querySelector(".table-container").style.display = "none";
 }
+  
+  Object.assign(window, {
+  loadFromFile,
+  loadFromUrl,
+  applyGroupFilter,
+  applyNameFilter,
+  clearFilters,
+  exportLivePlaylist,
+  resetChecker,
+  previewChannel,
+  closePlayer,
+});
 })();
