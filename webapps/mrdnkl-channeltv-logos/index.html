@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="//fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="stylesheet" href="/src/css/style.css">
+  <link rel="stylesheet" href="src/style.apps.css">
 </head>
 
 <body id="app" class="bg-gray-300 dark:bg-gray-900 text-gray-100 h-screen flex flex-col font-['Space_Grotesk'] overflow-x-hidden">
@@ -144,18 +145,18 @@
             <!-- Submenu Links -->
             <ul id="service-submenu" class="hidden pl-4 mt-1 space-y-1 border-l border-gray-700 ml-4">
               <li>
-                <a class="flex gap-2 p-3 text-sm items-center font-medium text-gray-100 hover:bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 hover:text-gray-200 rounded" href="/webapps/mrdnkl-check-edit"><i class="fa fa-chevron-right w-4 text-center leading-none"></i>
+                <a class="flex gap-2 p-3 text-sm items-center font-medium text-gray-100 hover:bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 hover:text-gray-200 rounded" href="/webapps/mrdnkl-check-edit/"><i class="fa fa-chevron-right w-4 text-center leading-none"></i>
                   Playlist Check and Editor
                 </a>
               </li>
               <li>
-                <a class="flex gap-2 p-3 text-sm items-center font-medium text-gray-100 hover:bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 hover:text-gray-200 rounded" href="/webapps/mrdnkl-check-play"><i class="fa fa-chevron-right w-4 text-center leading-none"></i>
+                <a class="flex gap-2 p-3 text-sm items-center font-medium text-gray-100 hover:bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 hover:text-gray-200 rounded" href="/webapps/mrdnkl-check-play/"><i class="fa fa-chevron-right w-4 text-center leading-none"></i>
                   Playlist Check and Play
                 </a>
               </li>
               <li>
-                <a class="flex gap-2 p-3 text-sm items-center font-medium text-gray-100 hover:bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 hover:text-gray-200 rounded" href="#"><i class="fa fa-chevron-right w-4 text-center leading-none"></i>
-                  Comming Soon
+                <a class="flex gap-2 p-3 text-sm items-center font-medium text-gray-100 hover:bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 hover:text-gray-200 rounded" href="/webapps/mrdnkl-channeltv-logos/"><i class="fa fa-chevron-right w-4 text-center leading-none"></i>
+                  Channeltv Logo
                 </a>
               </li>
             </ul>
@@ -209,96 +210,65 @@
 
   <!-- Main Content Sections -->
   <main>
-  <div class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 h-[100dvh]">
-    <div class="text-center sm:text-left mb-7">
-      <p class="text-xs font-bold tracking-[0.14em] uppercase text-indigo-600 dark:text-cyan-400 mb-2 hidden">
-        Channel logo index
-      </p>
-      <h1
-        class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 bg-clip-text text-transparent"
-      >
-        Worldwide TV logos
-      </h1>
-      <p class="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
-        Browse the logo files listed in
-        <code
-          class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-800 text-indigo-700 dark:text-cyan-300 text-xs sm:text-sm"
-          >v2/index.json</code
-        >, grouped by country. Expand a country to preview its logos, then copy a direct source URL for use in a
-        playlist or project.
-      </p>
-    </div>
-
-    <!-- Search & Actions Toolbar -->
-    <div class="flex flex-wrap items-center gap-2.5 mb-4">
-      <label class="relative flex-1 min-w-[260px]">
-        <span class="sr-only">Search countries and channels</span>
-        <i
-          class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"
-        ></i>
-        <input
-          id="search"
-          type="search"
-          placeholder="Search countries or channels…"
-          autocomplete="off"
-          class="w-full min-h-[46px] pl-10 pr-4 rounded-full border border-gray-300 dark:border-slate-700 bg-white/90 dark:bg-[#151c27] text-gray-900 dark:text-gray-100 placeholder-gray-500 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 transition"
-        />
-      </label>
-    </div>
-
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 shrink-0">
-      <div class="flex items-center justify-between sm:justify-end gap-2 flex-1 min-w-0 flex-wrap">
-        <button
-          id="expand-all"
-          type="button"
-          class="flex-1 sm:flex-initial min-h-[44px] px-4 rounded-full border border-gray-300 dark:border-slate-700 bg-white/80 dark:bg-[#1b2533] text-gray-800 dark:text-gray-100 text-sm font-medium hover:border-cyan-400/70 hover:bg-gray-100 dark:hover:bg-[#253247] focus-visible:outline-2 focus-visible:outline-cyan-400 transition cursor-pointer"
-        >
-          Expand all
-        </button>
-        <button
-          id="collapse-all"
-          type="button"
-          class="flex-1 sm:flex-initial min-h-[44px] px-4 rounded-full border border-gray-300 dark:border-slate-700 bg-white/80 dark:bg-[#1b2533] text-gray-800 dark:text-gray-100 text-sm font-medium hover:border-cyan-400/70 hover:bg-gray-100 dark:hover:bg-[#253247] focus-visible:outline-2 focus-visible:outline-cyan-400 transition cursor-pointer"
-        >
-          Collapse all
-        </button>
+    <div class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 h-[100dvh]">
+      <div class="text-center sm:text-left mb-7">
+        <p class="text-xs font-bold tracking-[0.14em] uppercase text-indigo-600 dark:text-cyan-400 mb-2 hidden">
+          Channel logo index
+        </p>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-500 via-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          Worldwide TV logos
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl leading-relaxed">
+          Browse the logo files listed in
+          <code class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-gray-800 text-indigo-700 dark:text-cyan-300 text-xs sm:text-sm">v2/index.json</code>, grouped by country. Expand a country to preview its logos, then copy a direct source URL for use in a
+          playlist or project.
+        </p>
       </div>
+
+      <!-- Search & Actions Toolbar -->
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <label class="relative flex-1 min-w-[260px]">
+          <span class="sr-only">Search countries and channels</span>
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm pointer-events-none"></i>
+          <input id="search" type="search" placeholder="Search countries or channels…" autocomplete="off" class="w-full min-h-[46px] pl-10 pr-4 rounded-full border border-gray-300 dark:border-slate-700 bg-white/90 dark:bg-[#151c27] text-gray-900 dark:text-gray-100 placeholder-gray-500 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25 transition" />
+        </label>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 shrink-0">
+        <div class="flex items-center justify-between sm:justify-end gap-2 flex-1 min-w-0 flex-wrap">
+          <button id="expand-all" type="button" class="flex-1 sm:flex-initial min-h-[44px] px-4 rounded-full border border-gray-300 dark:border-slate-700 bg-white/80 dark:bg-[#1b2533] text-gray-800 dark:text-gray-100 text-sm font-medium hover:border-cyan-400/70 hover:bg-gray-100 dark:hover:bg-[#253247] focus-visible:outline-2 focus-visible:outline-cyan-400 transition cursor-pointer">
+            Expand all
+          </button>
+          <button id="collapse-all" type="button" class="flex-1 sm:flex-initial min-h-[44px] px-4 rounded-full border border-gray-300 dark:border-slate-700 bg-white/80 dark:bg-[#1b2533] text-gray-800 dark:text-gray-100 text-sm font-medium hover:border-cyan-400/70 hover:bg-gray-100 dark:hover:bg-[#253247] focus-visible:outline-2 focus-visible:outline-cyan-400 transition cursor-pointer">
+            Collapse all
+          </button>
+        </div>
+      </div>
+      <!-- Stats -->
+      <p id="stats" role="status" class="min-h-[24px] mb-4 text-sm text-gray-600 dark:text-gray-400">
+        Loading logo index…
+      </p>
+
+      <!-- Countries Accordion List -->
+      <div id="countries" aria-live="polite" class="grid gap-2.5"></div>
+
+      <!-- Footer Credit -->
+      <p class="mt-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+        Logo previews and copied links are served from the public
+        <a href="https://github.com/mrdnkl/channeltv-logos" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-cyan-400 underline hover:opacity-80">
+          mrdnkl/channeltv-logos
+        </a>
+        repository. The displayed channel name is derived from the logo filename.
+      </p>
     </div>
-    <!-- Stats -->
-    <p id="stats" role="status" class="min-h-[24px] mb-4 text-sm text-gray-600 dark:text-gray-400">
-      Loading logo index…
-    </p>
+  </main>
 
-    <!-- Countries Accordion List -->
-    <div id="countries" aria-live="polite" class="grid gap-2.5"></div>
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed right-5 bottom-5 max-w-[calc(100%-40px)] px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-white text-sm shadow-xl opacity-0 pointer-events-none translate-y-2 transition-all duration-200 z-50">
 
-    <!-- Footer Credit -->
-    <p class="mt-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-      Logo previews and copied links are served from the public
-      <a
-        href="https://github.com/mrdnkl/channeltv-logos"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-indigo-600 dark:text-cyan-400 underline hover:opacity-80"
-      >
-        mrdnkl/channeltv-logos
-      </a>
-      repository. The displayed channel name is derived from the logo filename.
-    </p>
   </div>
-</main>
-
-<!-- Toast Notification -->
-<div
-  id="toast"
-  role="status"
-  aria-live="polite"
-  class="fixed right-5 bottom-5 max-w-[calc(100%-40px)] px-4 py-3 rounded-lg border border-slate-600 bg-slate-900 text-white text-sm shadow-xl opacity-0 pointer-events-none translate-y-2 transition-all duration-200 z-50"
->
-  
-</div>
-
 
 </body>
 <script src="/src/js/script.js"></script>
+<script src="src/script.apps.js"></script>
 </html>
