@@ -1,8 +1,8 @@
 "use strict";
 (function () {
   const BASE_URL = "https://raw.githubusercontent.com/mrdnkl/channeltv-logos/main";
-  const INDEX_URL = "${BASE_URL}/v2/index.json";
-  const MAPPING_URL = "${BASE_URL}/v2/logo-mapping.json";
+  const INDEX_URL = "${BASE_URL}/v1/index.json";
+  const MAPPING_URL = "${BASE_URL}/v1/logo-mapping.json";
   const RAW_LOGO_BASE = "https://raw.githubusercontent.com/mrdnkl/channeltv-logos/main/v2/countries";
   const IMAGE_FILE = /\.(?:png|jpe?g|gif|svg|webp|avif)$/i;
   const ACRONYMS = new Set([
