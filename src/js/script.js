@@ -1,5 +1,5 @@
 "use strict";
-/*
+
 (function() => {
   document.addEventListener("DOMContentLoaded", function () {
     // Dark Mode Toggle Button
@@ -77,8 +77,7 @@
     }
   });
 })();
-*/
-
+/*
 (function(){
 document.addEventListener("DOMContentLoaded", function () {
   // Dark Mode Toggle Button
@@ -152,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 })();
-
+*/
 (function(){
 window.addEventListener("load", () => {
   setTimeout(() => {
