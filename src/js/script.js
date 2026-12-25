@@ -75,8 +75,37 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 */
 (function() => {
-  if (typeof window.jQuery === "undefined") return;
+  // Time Now
+  const clockEl = document.getElementById("githubUpdateTime");
+  const days = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+  ];
 
+  function updateCurrentTime() {
+    if (!clockEl) return;
+
+    const now = new Date();
+    const dayName = days[now.getDay()];
+    const day = String(now.getDate()).padStart(2, "0");
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const year = now.getFullYear();
+    const hours = String(now.getHours()).padStart(2, "0");
+    const minutes = String(now.getMinutes()).padStart(2, "0");
+    const seconds = String(now.getSeconds()).padStart(2, "0");
+
+    clockEl.textContent = `${dayName}, ${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+  }
+
+  updateCurrentTime();
+  setInterval(updateCurrentTime, 1000);  
+  
+  if (typeof window.jQuery === "undefined") return;
   const $jq = window.jQuery;
 
   $jq(function () {
@@ -121,36 +150,6 @@ window.addEventListener("load", () => {
     initLoaderAnimation();
   }, 100);
 });
-
-// Time Now
-  const clockEl = document.getElementById("githubUpdateTime");
-  const days = [
-    "Sunday",
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday"
-  ];
-
-  function updateCurrentTime() {
-    if (!clockEl) return;
-
-    const now = new Date();
-    const dayName = days[now.getDay()];
-    const day = String(now.getDate()).padStart(2, "0");
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const year = now.getFullYear();
-    const hours = String(now.getHours()).padStart(2, "0");
-    const minutes = String(now.getMinutes()).padStart(2, "0");
-    const seconds = String(now.getSeconds()).padStart(2, "0");
-
-    clockEl.textContent = `${dayName}, ${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
-  }
-
-  updateCurrentTime();
-  setInterval(updateCurrentTime, 1000);  
   
 function initLoaderAnimation() {
   const loader = document.getElementById("loader");
