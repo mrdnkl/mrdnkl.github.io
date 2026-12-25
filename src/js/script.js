@@ -74,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 })();
 */
-(() => {
+(function() => {
   if (typeof window.jQuery === "undefined") return;
 
   const $jq = window.jQuery;
