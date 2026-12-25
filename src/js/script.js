@@ -1,18 +1,18 @@
 "use strict";
-(function(){
-document.addEventListener("DOMContentLoaded", function () {
-  // Dark Mode Toggle Button
-  const toggleBtn = document.querySelector("#button-switch");
+(function() => {
+  document.addEventListener("DOMContentLoaded", function () {
+    // Dark Mode Toggle Button
+    const toggleBtn = document.querySelector("#button-switch");
 
-  if (toggleBtn) {
-    toggleBtn.addEventListener("click", () => {
-      document.documentElement.classList.toggle("dark");
-      const isDark = document.documentElement.classList.contains("dark");
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    });
-  }
-  
-  // Time Now
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        const isDark = document.documentElement.classList.contains("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+      });
+    }
+
+    // Time Now
   const clockEl = document.getElementById("githubUpdateTime");
   const days = [
     "Sunday",
@@ -41,36 +41,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
   updateCurrentTime();
   setInterval(updateCurrentTime, 1000);
+    
+    // Burger Menus (with Scroll Lock)
+    const burger = document.querySelectorAll("#navbar-burger");
+    const menu = document.querySelectorAll("#navbar-menu");
+    const close = document.querySelectorAll("#navbar-close");
+    const backdrop = document.querySelectorAll("#navbar-backdrop");
+    const page = [document.documentElement, document.body];
 
-  // Burger Menus
-  const burger = document.querySelectorAll("#navbar-burger");
-  const menu = document.querySelectorAll("#navbar-menu");
-  const close = document.querySelectorAll("#navbar-close");
-  const backdrop = document.querySelectorAll("#navbar-backdrop");
+    const toggleMenu = () => {
+      menu.forEach((el) => {
+        const isHidden = el.classList.toggle("hidden");
+        page.forEach((p) => p.classList.toggle("overflow-hidden", !isHidden));
+      });
+    };
 
-  const toggleMenu = () => {
-    menu.forEach((el) => el.classList.toggle("hidden"));
-  };
+    burger.forEach((el) => el.addEventListener("click", toggleMenu));
+    close.forEach((el) => el.addEventListener("click", toggleMenu));
+    backdrop.forEach((el) => el.addEventListener("click", toggleMenu));
 
-  burger.forEach((el) => el.addEventListener("click", toggleMenu));
-  close.forEach((el) => el.addEventListener("click", toggleMenu));
-  backdrop.forEach((el) => el.addEventListener("click", toggleMenu));
+    // Service Submenu Toggle
+    const serviceBtn = document.querySelector("#service-dropdown-btn");
+    const serviceSubmenu = document.querySelector("#service-submenu");
+    const serviceChevron = document.querySelector("#service-chevron");
 
-  // Service Submenu Toggle
-  const serviceBtn = document.querySelector("#service-dropdown-btn");
-  const serviceSubmenu = document.querySelector("#service-submenu");
-  const serviceChevron = document.querySelector("#service-chevron");
-
-  if (serviceBtn && serviceSubmenu) {
-    serviceBtn.addEventListener("click", () => {
-      const isHidden = serviceSubmenu.classList.toggle("hidden");
-      serviceBtn.setAttribute("aria-expanded", String(!isHidden));
-      if (serviceChevron) {
-        serviceChevron.classList.toggle("rotate-180");
-      }
-    });
-  }
-});
+    if (serviceBtn && serviceSubmenu) {
+      serviceBtn.addEventListener("click", () => {
+        const isHidden = serviceSubmenu.classList.toggle("hidden");
+        serviceBtn.setAttribute("aria-expanded", String(!isHidden));
+        if (serviceChevron) {
+          serviceChevron.classList.toggle("rotate-180");
+        }
+      });
+    }
+  });
 })();
 
 (function(){
