@@ -61,7 +61,7 @@ CATEGORY_KEYWORDS = {
     "entertainment": ("entertainment",),
 }
 
-OUTPUT_DIRECTORY = os.environ.get("PLAYLIST_OUTPUT_DIRECTORY", "src/live")
+OUTPUT_DIRECTORY = os.environ.get("PLAYLIST_OUTPUT_DIRECTORY", "webapps/mrdnkl-webtv/src/live")
 CHECKPOINT_FILE = os.environ.get("PLAYLIST_CHECKPOINT_FILE")
 MAX_SOURCE_BYTES = 16 * 1024 * 1024
 CHECKPOINT_SAVE_INTERVAL = max(
