@@ -15,8 +15,8 @@ const playlists = {
     channels: null
   },
   efgh_123: {
-    name: "Soon",
-    url: "#",
+    name: "Sport events database",
+    url: "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.m3u",
     channels: null
   },
   ijkl_123: {
