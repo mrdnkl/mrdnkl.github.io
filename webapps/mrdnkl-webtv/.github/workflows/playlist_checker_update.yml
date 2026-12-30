@@ -1,0 +1,45 @@
+name: Live Playlist Checker
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+        group: live-playlist-update
+        cancel-in-progress: false
+        
+jobs:
+  check-live-playlists-update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check and update live playlist checker
+        run: python utility/playlist_checker.py
+
+      - name: Commit and push live playlist checker
+        if: always()
+        run: |
+          mkdir -p src/live
+         
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- src/live/
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto update live playlists checker"
+            git pull --rebase --autostash -X theirs
+            git push
+          else
+            echo "No changes to live playlists checker"
+          fi
