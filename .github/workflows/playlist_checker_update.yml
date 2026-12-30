@@ -31,11 +31,11 @@ jobs:
       - name: Commit and push live playlist checker
         if: always()
         run: |
-          mkdir -p src/live
+          mkdir -p webapps/mrdnkl-webtv/src/live
          
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- src/live/
+          git add -- webapps/mrdnkl-webtv/src/live/
           if ! git diff --staged --quiet; then
             git commit -m "Auto update live playlists checker"
             git pull --rebase --autostash -X theirs
