@@ -11,7 +11,7 @@
 const playlists = {
   abcd_123: {
     name: "Sports database",
-    url: "/live/dbase_https_sports.m3u",
+    url: "https://raw.githubusercontent.com/mrdnkl/mrdnkl.github.io/refs/heads/main/webapps/mrdnkl-webtv/src/live/dbase_https_sports.m3u",
     channels: null
   },
   efgh_123: {
@@ -21,12 +21,12 @@ const playlists = {
   },
   ijkl_123: {
     name: "Soon",
-    url: "#",
+    url: "",
     channels: null
   },
   mnop_123: {
     name: "Soon",
-    url: "#",
+    url: "",
     channels: null
   }
 };
