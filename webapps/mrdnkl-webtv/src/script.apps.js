@@ -1,9 +1,6 @@
 "use strict";
 (function () {
 
-// Initialize WEBTV App
-  initApp();
-
 // ==========================================
 // WEBTV CONFIGURATION & STATE
 // ==========================================
@@ -601,4 +598,8 @@ function showError(message) {
     </div>
   `;
 }
+  
+  // Initialize WEBTV App
+  initApp();
+
 })();
