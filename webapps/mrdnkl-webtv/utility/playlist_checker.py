@@ -17,7 +17,8 @@ from urllib.request import Request, urlopen
 
 # Add any number of remote M3U, M3U8, or plain-text URL-list sources here.
 PLAYLIST_SOURCES = [
-    "",
+    "https://seep.eu.org/https://mrdnkl.neocities.org/mrdnkl/api/v1/playlist/adbase02.txt",
+  # "https://iptv-org.github.io/iptv/index.m3u",
 ]
 
 CATEGORY_ENABLED = {
