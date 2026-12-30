@@ -11,7 +11,7 @@
 const playlists = {
   abcd_123: {
     name: "Sports database",
-    url: "live/dbase_https_sports.m3u",
+    url: "/live/dbase_https_sports.m3u",
     channels: null
   },
   efgh_123: {
