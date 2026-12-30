@@ -599,7 +599,12 @@ function showError(message) {
   `;
 }
   
-  // Initialize WEBTV App
-  initApp();
+  Object.assign(window, {
+  applyGroupFilter,
+  applySortFilter,
+  playChannel
+});
+
+initApp();
 
 })();
