@@ -1,0 +1,17 @@
+#EXTM3U
+# Checked By: Murid Nakal
+# Time Checked: 2026-12-30 22:23:33 (ID Time)
+# Streams Count: 3
+
+#EXTINF:-1 group-title="General" tvg-logo="https://i.ibb.co.com/7x1JX72M/tv.png",Unknown Channel
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=573dd6838e6e4782a746488f6f1a5456:b04adf0f2cf74c0e8e099ee17037b2a9
+https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/207/207.mpd
+
+#EXTINF:-1 group-title="General" tvg-logo="https://i.ibb.co.com/7x1JX72M/tv.png",Unknown Channel
+#KODIPROP:inputstream.adaptive.license_type=clearkey
+#KODIPROP:inputstream.adaptive.license_key=2845c9fd7b814690b26e4981a5819eff:0f8cad434d55453ba5341bdf1cfe0d58
+https://cri-streamer3.cdn.3bbtv.com:8443/3bb/live/503/503.mpd
+
+#EXTINF:-1 group-title="General" tvg-logo="https://i.ibb.co.com/7x1JX72M/tv.png",Ocko Expres
+https://ocko-live-dash.ssl.cdn.cra.cz/cra_live2/ocko_expres.stream.1.smil/manifest.mpd
