@@ -74,8 +74,8 @@ COMBINED_OUTPUT_FILE = "dbase_combined.m3u"
 
 # Domain hostnames whose streams are included without reachability checks.
 # Format: ("69.69.69.69","example.com",)
-# BLACKLISTED_DOMAINS = ("github.io","githubusercontent.com",)
-BLACKLISTED_DOMAINS = () 
+BLACKLISTED_DOMAINS = ("jmp2.uk","wurl.com","pluto.tv","github.io","githubusercontent.com","rgkkw.live","tvradiozap.eu","tinyurl.com","pages.dev","cinerama.uz",)
+# BLACKLISTED_DOMAINS = () 
 # When non-empty, only these domains and their subdomains are included/checked.
 # Leave empty to allow streams from any domain hostname.
 # Format: ("69.69.69.69","example.com",)
