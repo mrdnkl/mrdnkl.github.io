@@ -3,7 +3,6 @@
 
 // Initialize WEBTV App
   initApp();
-});
 
 // ==========================================
 // WEBTV CONFIGURATION & STATE
@@ -11,7 +10,7 @@
 const playlists = {
   abcd_123: {
     name: "Sports database",
-    url: "https://raw.githubusercontent.com/mrdnkl/mrdnkl.github.io/refs/heads/main/webapps/mrdnkl-webtv/src/live/dbase_https_sports.m3u",
+    url: "live/dbase_https_sports.m3u",
     channels: null
   },
   efgh_123: {
