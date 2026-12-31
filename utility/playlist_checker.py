@@ -24,7 +24,7 @@ CATEGORY_ENABLED = {
     "sports": True,
     "news": False,
     "entertainment": False,
-    "movies": False,
+    "movies": True,
     "music": False,
     "religious": False,
     "kids": False,
@@ -49,7 +49,7 @@ CATEGORY_ENABLED = {
     "relax": False,
     "legislative": False,
     "interactive": False,
-    "undefined": False,
+    "undefined": True,
     "general": True,
 }
 
@@ -58,6 +58,7 @@ CATEGORY_KEYWORDS = {
     "sports": ("sports","sport","olahraga","spor","football","deportes","futbol","futebol","fussball","soccer","cricket","tennis","basketball","nba","nfl","mlb","badminton","volleyball","espn","sky sport","bein sports","premier league","laliga","la liga","copa del rey","bundesliga","eredivise","ligamx","movistar","epl","efl","ucl","uel","fa cup","carabao cup","calcio","serie a","coppa italia","league","ligue","ligue1","champion league","europa league","conmebol","afcon","afc","dazn","telemundo","universo","tudn","spotv","cazetv","fubo","tsn","tnt sports","fancode","sony ten","starzplay","sportv","supersport","starsport","sportsnet","fifa","uefa","usa network","usa tv","stan sport",),
     "news": ("news",),
     "entertainment": ("entertainment",),
+    "movies": ("movies", "movie", "film",)
 }
 
 OUTPUT_DIRECTORY = os.environ.get("PLAYLIST_OUTPUT_DIRECTORY", "webapps/mrdnkl-webtv/src/live")
@@ -69,13 +70,13 @@ CHECKPOINT_SAVE_INTERVAL = max(
 CHECKPOINT_MAX_AGE_SECONDS = 7 * 24 * 60 * 60
 
 # Set True for generated all playlist output.
-GENERATE_COMBINED_PLAYLIST = False
+GENERATE_COMBINED_PLAYLIST = True
 COMBINED_OUTPUT_FILE = "dbase_combined.m3u"
 
 # Domain hostnames whose streams are included without reachability checks.
 # Format: ("69.69.69.69","example.com",)
-BLACKLISTED_DOMAINS = ("jmp2.uk","wurl.com","pluto.tv","github.io","githubusercontent.com","rgkkw.live","tvradiozap.eu","tinyurl.com","pages.dev","cinerama.uz",)
-# BLACKLISTED_DOMAINS = () 
+# BLACKLISTED_DOMAINS = ("jmp2.uk","wurl.com","pluto.tv","github.io","githubusercontent.com","rgkkw.live","tvradiozap.eu","tinyurl.com","pages.dev","cinerama.uz",)
+BLACKLISTED_DOMAINS = () 
 # When non-empty, only these domains and their subdomains are included/checked.
 # Leave empty to allow streams from any domain hostname.
 # Format: ("69.69.69.69","example.com",)
