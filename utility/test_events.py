@@ -95,6 +95,8 @@ class EventPlaylistTests(unittest.TestCase):
             with (
                 patch.object(events, "M3U_OUTPUT_FILE", full_path),
                 patch.object(events, "M3U_HTTPS_OUTPUT_FILE", https_path),
+                patch.object(events, "BLACKLISTED_DOMAIN", ()),
+                patch.object(events, "WHITELISTED_DOMAIN", ()),
                 patch.object(events, "fetch_entries", return_value=entries),
             ):
                 events.update_events()
