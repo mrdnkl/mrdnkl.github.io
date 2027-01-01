@@ -24,6 +24,9 @@ jobs:
       - name: Install Dependencies
         run: pip install requests
 
+      - name: Test Events Script
+        run: python -m unittest discover -s utility -p 'test_events.py'
+
       - name: Run Sports Script
         run: python utility/events.py
 
@@ -31,10 +34,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add webapps/mrdnkl-webtv/src/live2/dbase_events.m3u
+          git add webapps/mrdnkl-webtv/src/live2/dbase_events.m3u webapps/mrdnkl-webtv/src/live2/dbase_https_events.m3u
           if ! git diff --staged --quiet; then
-            git commit -m "Auto update webapps/mrdnkl-webtv/src/live2/dbase_events.m3u"
+            git commit -m "Auto update events playlists"
             git push
           else
-            echo "No changes to webapps/mrdnkl-webtv/src/live2/dbase_events.m3u"
+            echo "No changes to events playlists"
           fi
