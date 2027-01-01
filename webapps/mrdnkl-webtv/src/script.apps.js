@@ -12,7 +12,7 @@ const playlists = {
   },
   efgh_123: {
     name: "Sport events database",
-    url: "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.m3u",
+    url: "src/live2/dbase_https_events.m3u",
     channels: null
   },
   ijkl_123: {
