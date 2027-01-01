@@ -22,43 +22,43 @@ PLAYLIST_SOURCES = [
 
 CATEGORY_ENABLED = {
     "sports": True,
-    "news": False,
-    "entertainment": False,
-    "movies": False,
-    "music": False,
-    "religious": False,
-    "kids": False,
-    "documentary": False,
-    "education": False,
-    "series": False,
-    "culture": False,
-    "lifestyle": False,
-    "comedy": False,
-    "animation": False,
-    "classic": False,
-    "shop": False,
-    "business": False,
-    "outdoor": False,
-    "travel": False,
-    "cooking": False,
-    "family": False,
-    "auto": False,
-    "public": False,
-    "science": False,
-    "weather": False,
-    "relax": False,
-    "legislative": False,
-    "interactive": False,
-    "undefined": False,
-    "general": True,
+  # "news": False,
+  # "entertainment": False,
+  # "movies": False,
+  # "music": False,
+  # "religious": False,
+  # "kids": False,
+  # "documentary": False,
+  # "education": False,
+  # "series": False,
+  # "culture": False,
+  # "lifestyle": False,
+  # "comedy": False,
+  # "animation": False,
+  # "classic": False,
+  # "shop": False,
+  # "business": False,
+  # "outdoor": False,
+  # "travel": False,
+  # "cooking": False,
+  # "family": False,
+  # "auto": False,
+  # "public": False,
+  # "science": False,
+  # "weather": False,
+  # "relax": False,
+  # "legislative": False,
+  # "interactive": False,
+  # "undefined": False,
+  # "general": True,
 }
 
 # Match these terms in group-title first, then fall back to the channel name.
 CATEGORY_KEYWORDS = {
     "sports": ("sports","sport","olahraga","spor","football","deportes","futbol","futebol","fussball","soccer","cricket","tennis","basketball","nba","nfl","mlb","badminton","volleyball","espn","sky sport","bein sports","premier league","laliga","la liga","copa del rey","bundesliga","eredivise","ligamx","movistar","epl","efl","ucl","uel","fa cup","carabao cup","calcio","serie a","coppa italia","league","ligue","ligue1","champion league","europa league","conmebol","afcon","afc","dazn","telemundo","universo","tudn","spotv","cazetv","fubo","tsn","tnt sports","fancode","sony ten","starzplay","sportv","supersport","starsport","sportsnet","fifa","uefa","usa network","usa tv","stan sport",),
-    "news": ("news",),
-    "entertainment": ("entertainment",),
-    "movies": ("movies", "movie", "film",)
+  # "news": ("news",),
+  # "entertainment": ("entertainment",),
+  # "movies": ("movies","movie","film",)
 }
 
 OUTPUT_DIRECTORY = os.environ.get("PLAYLIST_OUTPUT_DIRECTORY", "webapps/mrdnkl-webtv/src/live")
@@ -70,7 +70,7 @@ CHECKPOINT_SAVE_INTERVAL = max(
 CHECKPOINT_MAX_AGE_SECONDS = 7 * 24 * 60 * 60
 
 # Set True for generated all playlist output.
-GENERATE_COMBINED_PLAYLIST = True
+GENERATE_COMBINED_PLAYLIST = False
 COMBINED_OUTPUT_FILE = "dbase_combined.m3u"
 
 # Domain hostnames whose streams are excluded from generated playlists.
