@@ -16,7 +16,7 @@ REQUEST_TIMEOUT = 25
 # Entries matching these hostnames (or their subdomains) are always excluded.
 BLACKLISTED_DOMAIN = ()
 # When non-empty, only these hostnames (or their subdomains) are included.
-WHITELISTED_DOMAIN = ()
+WHITELISTED_DOMAIN = ("aiv-cdn.net","akamaihd.net","pv-cdn.net","fastly-edge.com","atnicdn.com","starzplayarabia.com","playco.com","brightcove.com","antik.sk","p7s1video.net","zapitv.com","peacocktv.com","telia.lt","helio.lv","cgates.lt","bhtelecom.ba",)
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
@@ -24,7 +24,6 @@ HEADERS = {
 }
 
 PlaylistEntry = tuple[str, tuple[str, ...], str]
-
 
 def parse_m3u(text: str) -> list[PlaylistEntry]:
     entries = []
@@ -46,7 +45,6 @@ def parse_m3u(text: str) -> list[PlaylistEntry]:
             extra_props = []
 
     return entries
-
 
 def fetch_entries() -> list[PlaylistEntry]:
     entries = []
@@ -76,7 +74,6 @@ def fetch_entries() -> list[PlaylistEntry]:
 
     return entries
 
-
 def _matches_domain(host: str, domains: tuple[str, ...]) -> bool:
     host = host.lower().rstrip(".")
     for domain in domains:
@@ -84,7 +81,6 @@ def _matches_domain(host: str, domains: tuple[str, ...]) -> bool:
         if domain and (host == domain or host.endswith("." + domain)):
             return True
     return False
-
 
 def filter_entries(entries: list[PlaylistEntry]) -> list[PlaylistEntry]:
     filtered_entries = []
@@ -101,7 +97,6 @@ def filter_entries(entries: list[PlaylistEntry]) -> list[PlaylistEntry]:
         filtered_entries.append(entry)
 
     return filtered_entries
-
 
 def build_playlist(
     entries: list[PlaylistEntry],
@@ -152,7 +147,6 @@ def write_playlist(path: str, content: str) -> None:
         if temporary_path and os.path.exists(temporary_path):
             os.unlink(temporary_path)
         raise
-
 
 def update_events():
     id_now = datetime.now(timezone(timedelta(hours=7)))
