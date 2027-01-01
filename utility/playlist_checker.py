@@ -55,7 +55,7 @@ CATEGORY_ENABLED = {
 
 # Match these terms in group-title first, then fall back to the channel name.
 CATEGORY_KEYWORDS = {
-    "sports": ("sports","sport","olahraga","spor","football","deportes","futbol","futebol","fussball","soccer","cricket","tennis","basketball","nba","nfl","mlb","badminton","volleyball","espn","sky sport","bein sports","premier league","laliga","la liga","copa del rey","bundesliga","eredivise","ligamx","movistar","epl","efl","ucl","uel","fa cup","carabao cup","calcio","serie a","coppa italia","league","ligue","ligue1","champion league","europa league","conmebol","afcon","afc","dazn","telemundo","universo","tudn","spotv","cazetv","fubo","tsn","tnt sports","fancode","sony ten","starzplay","sportv","supersport","starsport","sportsnet","fifa","uefa","usa network","usa tv","stan sport",),
+    "sports": ("sports","sport","olahraga","football","deportes","futbol","futebol","fussball","soccer","espn","sky sport","bein sports","premier league","laliga","la liga","copa del rey","bundesliga","eredivise","ligamx","movistar","epl","efl","ucl","uel","fa cup","carabao cup","calcio","serie a","coppa italia","league","ligue","ligue1","champion league","europa league","conmebol","afcon","afc","dazn","telemundo","universo","tudn","spotv","cazetv","fubo","fubo sports","tsn","tsn sports","tnt sports","fancode","sony ten","starzplay","sportv","supersport","starsport","sportsnet","fifa","uefa","usa network","usa tv","stan sport","nbc sports","cbs sports",),
   # "news": ("news",),
   # "entertainment": ("entertainment",),
   # "movies": ("movies","movie","film",)
@@ -70,7 +70,7 @@ CHECKPOINT_SAVE_INTERVAL = max(
 CHECKPOINT_MAX_AGE_SECONDS = 7 * 24 * 60 * 60
 
 # Set True for generated all playlist output.
-GENERATE_COMBINED_PLAYLIST = False
+GENERATE_COMBINED_PLAYLIST = True
 COMBINED_OUTPUT_FILE = "dbase_combined.m3u"
 
 # Domain hostnames whose streams are excluded from generated playlists.
@@ -80,8 +80,8 @@ BLACKLISTED_DOMAINS = ()
 # When non-empty, only these domains and their subdomains are included/checked.
 # Leave empty to allow streams from any domain hostname.
 # Format: ("69.69.69.69","example.com",)
-# ALLOWLISTED_DOMAINS = ("aiv-cdn.net", "akamaihd.net", "pv-cdn.net", "fastly-edge.com", "atnicdn.com", "starzplayarabia.com", "playco.com", "brightcove.com", "antik.sk", "p7s1video.net", "zapitv.com", "peacocktv.com", "telia.lt", "helio.lv", "cgates.lt", "bhtelecom.ba",)
-ALLOWLISTED_DOMAINS = ("cdn-redge.media","brightcove.com","amagi.tv"," univisionnow.com","streamlock.net","streamup.eu","cloudfront.net","akamaized.net","amazonaws.com",)
+ALLOWLISTED_DOMAINS = ("aiv-cdn.net","akamaihd.net","pv-cdn.net","fastly-edge.com","atnicdn.com","starzplayarabia.com","playco.com","brightcove.com","antik.sk","p7s1video.net","zapitv.com","peacocktv.com","telia.lt","helio.lv","cgates.lt","bhtelecom.ba",)
+# ALLOWLISTED_DOMAINS = ()
 REQUEST_TIMEOUT = 25
 MAX_WORKERS = min(64, max(1, int(os.environ.get("PLAYLIST_MAX_WORKERS", "24"))))
 MAX_ATTEMPTS = 3
@@ -797,6 +797,7 @@ def check_playlists():
                 raise
 
     available = []
+    seen_output_urls = set()
     for entry in candidates:
         if resolved_url := resolved_urls[entry.url]:
             if _is_blacklisted_domain(resolved_url):
@@ -805,6 +806,9 @@ def check_playlists():
                     f"{resolved_url}"
                 )
                 continue
+            if resolved_url in seen_output_urls:
+                continue
+            seen_output_urls.add(resolved_url)
             available.append(replace(entry, url=resolved_url))
     for stream_url in unique_urls:
         if not resolved_urls[stream_url]:

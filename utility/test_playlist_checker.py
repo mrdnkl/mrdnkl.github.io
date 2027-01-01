@@ -315,7 +315,7 @@ class OutputTests(unittest.TestCase):
         )
         self.assertFalse(os.path.exists(obsolete_path))
 
-    def test_check_deduplicates_stream_checks_and_writes_empty_playlists(self):
+    def test_check_deduplicates_stream_checks_and_output_entries(self):
         entry = checker.PlaylistEntry(
             extinf="#EXTINF:-1,Channel",
             directives=(),
@@ -340,13 +340,16 @@ class OutputTests(unittest.TestCase):
                 ),
                 patch.object(checker, "GENERATE_COMBINED_PLAYLIST", True),
             ):
-                self.assertEqual(checker.check_playlists(), 2)
+                self.assertEqual(checker.check_playlists(), 1)
 
             probe.assert_called_once_with(entry.url)
-            with open(os.path.join(output_dir, "live_combined.m3u"), encoding="utf-8") as output:
+            with open(
+                os.path.join(output_dir, checker.COMBINED_OUTPUT_FILE),
+                encoding="utf-8",
+            ) as output:
                 self.assertEqual(
                     output.read().count("https://example.test/live"),
-                    2,
+                    1,
                 )
 
     def test_source_failure_does_not_overwrite_existing_outputs(self):
