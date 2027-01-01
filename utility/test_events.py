@@ -49,6 +49,41 @@ class EventPlaylistTests(unittest.TestCase):
         self.assertNotIn("http://insecure.example/live.m3u8", playlist)
         self.assertNotIn("/relative/live.m3u8", playlist)
 
+    def test_domain_filters_match_subdomains_and_blacklist_wins(self):
+        entries = [
+            ('#EXTINF:-1,Allowed', (), "https://streams.example.com/live.m3u8"),
+            ('#EXTINF:-1,Blocked subdomain', (), "https://ads.example.com/live.m3u8"),
+            ('#EXTINF:-1,Blocked exact host', (), "https://blocked.test/live.m3u8"),
+            ('#EXTINF:-1,Lookalike host', (), "https://notexample.com/live.m3u8"),
+        ]
+        with (
+            patch.object(events, "BLACKLISTED_DOMAIN", ("ads.example.com", "blocked.test")),
+            patch.object(events, "WHITELISTED_DOMAIN", ("example.com",)),
+        ):
+            filtered = events.filter_entries(entries)
+
+        self.assertEqual(
+            [entry[2] for entry in filtered],
+            ["https://streams.example.com/live.m3u8"],
+        )
+
+    def test_empty_whitelist_allows_hosts_except_blacklisted_domains(self):
+        entries = [
+            ('#EXTINF:-1,Allowed', (), "https://anywhere.test/live.m3u8"),
+            ('#EXTINF:-1,Blocked', (), "https://sub.blocked.test/live.m3u8"),
+            ('#EXTINF:-1,No host', (), "/relative/live.m3u8"),
+        ]
+        with (
+            patch.object(events, "BLACKLISTED_DOMAIN", ("blocked.test",)),
+            patch.object(events, "WHITELISTED_DOMAIN", ()),
+        ):
+            filtered = events.filter_entries(entries)
+
+        self.assertEqual(
+            [entry[2] for entry in filtered],
+            ["https://anywhere.test/live.m3u8", "/relative/live.m3u8"],
+        )
+
     def test_update_writes_both_outputs_and_creates_parent_directories(self):
         entries = [
             ('#EXTINF:-1,Secure', (), "https://secure.example/live.m3u8"),
