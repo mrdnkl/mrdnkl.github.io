@@ -13,6 +13,11 @@ M3U_OUTPUT_FILE = "webapps/mrdnkl-webtv/src/live2/dbase_events.m3u"
 M3U_HTTPS_OUTPUT_FILE = "webapps/mrdnkl-webtv/src/live2/dbase_https_events.m3u"
 REQUEST_TIMEOUT = 25
 
+# Entries matching these hostnames (or their subdomains) are always excluded.
+BLACKLISTED_DOMAIN = ()
+# When non-empty, only these hostnames (or their subdomains) are included.
+WHITELISTED_DOMAIN = ()
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0",
     "Cache-Control": "no-cache",
@@ -72,6 +77,32 @@ def fetch_entries() -> list[PlaylistEntry]:
     return entries
 
 
+def _matches_domain(host: str, domains: tuple[str, ...]) -> bool:
+    host = host.lower().rstrip(".")
+    for domain in domains:
+        domain = domain.strip().lower().strip(".")
+        if domain and (host == domain or host.endswith("." + domain)):
+            return True
+    return False
+
+
+def filter_entries(entries: list[PlaylistEntry]) -> list[PlaylistEntry]:
+    filtered_entries = []
+    for entry in entries:
+        try:
+            host = urlsplit(entry[2]).hostname or ""
+        except ValueError:
+            host = ""
+
+        if _matches_domain(host, BLACKLISTED_DOMAIN):
+            continue
+        if WHITELISTED_DOMAIN and not _matches_domain(host, WHITELISTED_DOMAIN):
+            continue
+        filtered_entries.append(entry)
+
+    return filtered_entries
+
+
 def build_playlist(
     entries: list[PlaylistEntry],
     id_time: str,
@@ -127,8 +158,9 @@ def update_events():
     id_now = datetime.now(timezone(timedelta(hours=7)))
     id_time = id_now.strftime("%Y-%m-%d %H:%M:%S")
 
-    entries = fetch_entries()
-    if entries:
+    fetched_entries = fetch_entries()
+    entries = filter_entries(fetched_entries)
+    if fetched_entries:
         write_playlist(M3U_OUTPUT_FILE, build_playlist(entries, id_time))
         print(f"Updated {M3U_OUTPUT_FILE} with {len(entries)} streams at {id_time}")
     else:
@@ -146,7 +178,6 @@ def update_events():
         f"Updated {M3U_HTTPS_OUTPUT_FILE} with "
         f"{https_count} HTTPS streams at {id_time}"
     )
-
 
 if __name__ == "__main__":
     update_events()
