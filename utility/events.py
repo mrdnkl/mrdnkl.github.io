@@ -1,0 +1,91 @@
+from datetime import datetime, timedelta, timezone
+import json
+import os
+import requests
+
+M3U_SOURCE_URL = "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.m3u"
+M3U_OUTPUT_FILE = "webapps/mrdnkl-webtv/src/live2/dbase_events.m3u"
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Cache-Control": "no-cache",
+}
+
+
+def build_from_m3u(id_time: str):
+    resp = requests.get(M3U_SOURCE_URL, headers=HEADERS, timeout=25)
+    resp.raise_for_status()
+    lines = resp.text.splitlines()
+
+    entries = []
+    current_extinf = None
+    extra_props = []
+
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line:
+            continue
+        if line.startswith("#EXTINF:"):
+            current_extinf = line
+            extra_props = []
+        elif line.startswith("#KODIPROP:") or line.startswith("#EXTVLCOPT:"):
+            extra_props.append(line)
+        elif not line.startswith("#") and current_extinf:
+            entries.append((current_extinf, list(extra_props), line))
+            current_extinf = None
+            extra_props = []
+
+    if not entries:
+        return None, 0
+
+    out_lines = [
+        "#EXTM3U",
+        "# ==========================================",
+        f"# Developed by: Murid Nakal",
+        f"# Last Updated: {id_time} (ID Time)",
+        f"# Streams Count: {len(entries)}",
+        "# ==========================================",
+        "",
+    ]
+
+    for extinf, props, url in entries:
+        out_lines.append(extinf)
+        out_lines.extend(props)
+        out_lines.append(url)
+        out_lines.append("")
+
+    return "\n".join(out_lines).strip() + "\n", len(entries)
+
+
+def update_events():
+    id_now = datetime.now(timezone(timedelta(hours=7)))
+    id_time = id_now.strftime("%Y-%m-%d %H:%M:%S")
+
+    try:
+        m3u_content, count = build_from_m3u(id_time)
+        if not m3u_content or count == 0:
+            print(f"No Sports stream entries found at {id_time}; keeping existing file if present.")
+            if not os.path.exists(M3U_OUTPUT_FILE):
+                header_only = [
+                    "#EXTM3U",
+                    "# ==========================================",
+                    f"# Developed by: Murid Nakal",
+                    f"# Last Updated: {id_time} (ID Time)",
+                    "# Streams Count: 0",
+                    "# ==========================================",
+                    "",
+                ]
+                with open(M3U_OUTPUT_FILE, "w", encoding="utf-8") as mf:
+                    mf.write("\n".join(header_only))
+            return
+
+        with open(M3U_OUTPUT_FILE, "w", encoding="utf-8") as mf:
+            mf.write(m3u_content)
+
+        print(f"Updated {M3U_OUTPUT_FILE} with {count} streams at {id_time}")
+    except Exception as e:
+        print(f"Warning while updating {M3U_OUTPUT_FILE}: {e}")
+
+
+if __name__ == "__main__":
+    update_events()
