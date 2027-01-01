@@ -1,0 +1,90 @@
+import os
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+import events
+
+
+class EventPlaylistTests(unittest.TestCase):
+    def test_fetch_entries_merges_sources_and_deduplicates_urls(self):
+        first = Mock(
+            text=(
+                "#EXTM3U\n"
+                '#EXTINF:-1 group-title="Sports",One\n'
+                "https://one.example/live.m3u8\n"
+            )
+        )
+        second = Mock(
+            text=(
+                "#EXTM3U\n"
+                '#EXTINF:-1 group-title="Sports",One duplicate\n'
+                "https://one.example/live.m3u8\n"
+                '#EXTINF:-1 group-title="Sports",Two\n'
+                "http://two.example/live.m3u8\n"
+            )
+        )
+        with (
+            patch.object(events, "M3U_SOURCE_URLS", ("first", "second")),
+            patch.object(events.requests, "get", side_effect=(first, second)),
+        ):
+            entries = events.fetch_entries()
+
+        self.assertEqual(
+            [entry[2] for entry in entries],
+            ["https://one.example/live.m3u8", "http://two.example/live.m3u8"],
+        )
+
+    def test_https_playlist_excludes_non_https_streams(self):
+        entries = [
+            ('#EXTINF:-1,Secure', (), "https://secure.example/live.m3u8"),
+            ('#EXTINF:-1,Insecure', (), "http://insecure.example/live.m3u8"),
+            ('#EXTINF:-1,Relative', (), "/relative/live.m3u8"),
+        ]
+
+        playlist = events.build_playlist(entries, "2027-01-01 12:00:00", https_only=True)
+
+        self.assertIn("# Streams Count: 1", playlist)
+        self.assertIn("https://secure.example/live.m3u8", playlist)
+        self.assertNotIn("http://insecure.example/live.m3u8", playlist)
+        self.assertNotIn("/relative/live.m3u8", playlist)
+
+    def test_update_writes_both_outputs_and_creates_parent_directories(self):
+        entries = [
+            ('#EXTINF:-1,Secure', (), "https://secure.example/live.m3u8"),
+            ('#EXTINF:-1,Insecure', (), "http://insecure.example/live.m3u8"),
+        ]
+        with tempfile.TemporaryDirectory() as output_dir:
+            full_path = os.path.join(output_dir, "nested", "dbase_events.m3u")
+            https_path = os.path.join(output_dir, "nested", "dbase_https_events.m3u")
+            with (
+                patch.object(events, "M3U_OUTPUT_FILE", full_path),
+                patch.object(events, "M3U_HTTPS_OUTPUT_FILE", https_path),
+                patch.object(events, "fetch_entries", return_value=entries),
+            ):
+                events.update_events()
+
+            with open(full_path, encoding="utf-8") as playlist_file:
+                full_playlist = playlist_file.read()
+            with open(https_path, encoding="utf-8") as playlist_file:
+                https_playlist = playlist_file.read()
+
+        self.assertIn("# Streams Count: 2", full_playlist)
+        self.assertIn("# Streams Count: 1", https_playlist)
+        self.assertNotIn("http://insecure.example/live.m3u8", https_playlist)
+
+    def test_failed_sources_raise_instead_of_overwriting_outputs(self):
+        with (
+            patch.object(events, "M3U_SOURCE_URLS", ("first", "second")),
+            patch.object(
+                events.requests,
+                "get",
+                side_effect=events.requests.RequestException("offline"),
+            ),
+        ):
+            with self.assertRaises(RuntimeError):
+                events.fetch_entries()
+
+
+if __name__ == "__main__":
+    unittest.main()
