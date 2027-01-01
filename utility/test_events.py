@@ -86,8 +86,8 @@ class EventPlaylistTests(unittest.TestCase):
 
     def test_update_writes_both_outputs_and_creates_parent_directories(self):
         entries = [
-            ('#EXTINF:-1,Secure', (), "https://secure.example/live.m3u8"),
-            ('#EXTINF:-1,Insecure', (), "http://insecure.example/live.m3u8"),
+            ('#EXTINF:-1,Secure', (), "https://secure.aiv-cdn.net/live.m3u8"),
+            ('#EXTINF:-1,Insecure', (), "http://insecure.aiv-cdn.net/live.m3u8"),
         ]
         with tempfile.TemporaryDirectory() as output_dir:
             full_path = os.path.join(output_dir, "nested", "dbase_events.m3u")
