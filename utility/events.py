@@ -7,7 +7,7 @@ import requests
 
 M3U_SOURCE_URLS = (
     "https://raw.githubusercontent.com/sm-monirulislam/Upcoming-and-Live-Sports-Data/refs/heads/main/Sports_data.m3u",
-    "https://iptv-org.github.io/iptv/categories/sports.m3u",
+  # "https://iptv-org.github.io/iptv/categories/sports.m3u",
 )
 M3U_OUTPUT_FILE = "webapps/mrdnkl-webtv/src/live2/dbase_events.m3u"
 M3U_HTTPS_OUTPUT_FILE = "webapps/mrdnkl-webtv/src/live2/dbase_https_events.m3u"
