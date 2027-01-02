@@ -1,0 +1,43 @@
+name: Events Update
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-sports:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Test Events Script
+        run: python -m unittest discover -s utility -p 'test_events.py'
+
+      - name: Run Sports Script
+        run: python utility/events.py
+
+      - name: Commit and Push Events Files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add webapps/mrdnkl-webtv/src/live2/dbase_events.m3u webapps/mrdnkl-webtv/src/live2/dbase_https_events.m3u webapps/mrdnkl-webtv/src/live2/dbase_https_events_archive.m3u
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto update events playlists"
+            git push
+          else
+            echo "No changes to events playlists"
+          fi
