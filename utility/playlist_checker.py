@@ -56,7 +56,7 @@ CATEGORY_ENABLED = {
 
 # Match these terms in group-title first, then fall back to the channel name.
 CATEGORY_KEYWORDS = {
-   "sports": ("sports","sport",) 
+   "sports": ("sports","sport",),
   # "sports": ("sports","sport","olahraga","football","deportes","futbol","futebol","fussball","soccer","espn","sky sport","bein sports","premier league","laliga","la liga","copa del rey","bundesliga","eredivise","ligamx","movistar","epl","efl","ucl","uel","fa cup","carabao cup","calcio","serie a","coppa italia","league","ligue","ligue1","champion league","europa league","conmebol","afcon","afc","dazn","tudn","spotv","cazetv","fubo","fubo sports","tsn","tsn sports","tnt sports","fancode","sony ten","starzplay","sportv","supersport","starsport","sportsnet","fifa","uefa","usa network","usa tv","stan sport","nbc sports","cbs sports",),
   # "news": ("news",),
   # "entertainment": ("entertainment",),
