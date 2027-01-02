@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 # Add any number of remote M3U, M3U8, or plain-text URL-list sources here.
 PLAYLIST_SOURCES = [
    "https://iptv-org.github.io/iptv/index.m3u",
+   "https://iptv-org.github.io/iptv/categories/sports.m3u",
 ]
 
 CATEGORY_ENABLED = {
@@ -55,7 +56,7 @@ CATEGORY_ENABLED = {
 
 # Match these terms in group-title first, then fall back to the channel name.
 CATEGORY_KEYWORDS = {
-    "sports": ("sports","sport","olahraga","football","deportes","futbol","futebol","fussball","soccer","espn","sky sport","bein sports","premier league","laliga","la liga","copa del rey","bundesliga","eredivise","ligamx","movistar","epl","efl","ucl","uel","fa cup","carabao cup","calcio","serie a","coppa italia","league","ligue","ligue1","champion league","europa league","conmebol","afcon","afc","dazn","telemundo","universo","tudn","spotv","cazetv","fubo","fubo sports","tsn","tsn sports","tnt sports","fancode","sony ten","starzplay","sportv","supersport","starsport","sportsnet","fifa","uefa","usa network","usa tv","stan sport","nbc sports","cbs sports",),
+  # "sports": ("sports","sport","olahraga","football","deportes","futbol","futebol","fussball","soccer","espn","sky sport","bein sports","premier league","laliga","la liga","copa del rey","bundesliga","eredivise","ligamx","movistar","epl","efl","ucl","uel","fa cup","carabao cup","calcio","serie a","coppa italia","league","ligue","ligue1","champion league","europa league","conmebol","afcon","afc","dazn","tudn","spotv","cazetv","fubo","fubo sports","tsn","tsn sports","tnt sports","fancode","sony ten","starzplay","sportv","supersport","starsport","sportsnet","fifa","uefa","usa network","usa tv","stan sport","nbc sports","cbs sports",),
   # "news": ("news",),
   # "entertainment": ("entertainment",),
   # "movies": ("movies","movie","film",)
@@ -70,7 +71,7 @@ CHECKPOINT_SAVE_INTERVAL = max(
 CHECKPOINT_MAX_AGE_SECONDS = 7 * 24 * 60 * 60
 
 # Set True for generated all playlist output.
-GENERATE_COMBINED_PLAYLIST = True
+GENERATE_COMBINED_PLAYLIST = False
 COMBINED_OUTPUT_FILE = "dbase_combined.m3u"
 
 # Domain hostnames whose streams are excluded from generated playlists.
@@ -80,8 +81,8 @@ BLACKLISTED_DOMAINS = ()
 # When non-empty, only these domains and their subdomains are included/checked.
 # Leave empty to allow streams from any domain hostname.
 # Format: ("69.69.69.69","example.com",)
-ALLOWLISTED_DOMAINS = ("aiv-cdn.net","akamaihd.net","pv-cdn.net","fastly-edge.com","atnicdn.com","starzplayarabia.com","playco.com","brightcove.com","antik.sk","p7s1video.net","zapitv.com","peacocktv.com","telia.lt","helio.lv","cgates.lt","bhtelecom.ba",)
-# ALLOWLISTED_DOMAINS = ()
+# ALLOWLISTED_DOMAINS = ("aiv-cdn.net","akamaihd.net","pv-cdn.net","fastly-edge.com","atnicdn.com","starzplayarabia.com","playco.com","brightcove.com","antik.sk","p7s1video.net","zapitv.com","peacocktv.com","telia.lt","helio.lv","cgates.lt","bhtelecom.ba",)
+ALLOWLISTED_DOMAINS = ()
 REQUEST_TIMEOUT = 25
 MAX_WORKERS = min(64, max(1, int(os.environ.get("PLAYLIST_MAX_WORKERS", "24"))))
 MAX_ATTEMPTS = 3
