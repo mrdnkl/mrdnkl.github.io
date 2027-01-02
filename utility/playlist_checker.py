@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 # Add any number of remote M3U, M3U8, or plain-text URL-list sources here.
 PLAYLIST_SOURCES = [
-   "https://iptv-org.github.io/iptv/index.m3u",
+ # "https://iptv-org.github.io/iptv/index.m3u",
    "https://iptv-org.github.io/iptv/categories/sports.m3u",
 ]
 
